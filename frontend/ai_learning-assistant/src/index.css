@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* =========================================================
+   STUDY DESK — design tokens
+   ink (navy) · paper (cool white) · pen (blue) · marker (yellow)
+   ========================================================= */
+@theme {
+  --font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --breakpoint-3xl: 1920px;
+
+  --color-ink-50: #f3f5fa;
+  --color-ink-100: #e4e8f2;
+  --color-ink-200: #c9d0e2;
+  --color-ink-300: #9fa9c4;
+  --color-ink-400: #6f7b9c;
+  --color-ink-500: #4e5a7c;
+  --color-ink-600: #3a4565;
+  --color-ink-700: #2b3552;
+  --color-ink-800: #1f2842;
+  --color-ink-900: #172036;
+  --color-ink-950: #0f1626;
+
+  --color-paper: #f6f7fb;
+
+  --color-pen-50: #eef2ff;
+  --color-pen-100: #dfe6fe;
+  --color-pen-200: #c3cffd;
+  --color-pen-300: #9caefa;
+  --color-pen-400: #7086f4;
+  --color-pen-500: #4c63ea;
+  --color-pen-600: #3a4fd6;
+  --color-pen-700: #2f3fb0;
+  --color-pen-800: #2a378c;
+  --color-pen-900: #273270;
+
+  --color-marker: #ffd84d;
+  --color-marker-soft: #fff3c2;
+
+  --color-leaf-50: #e9f8f5;
+  --color-leaf-100: #c9eee6;
+  --color-leaf-500: #129c8a;
+  --color-leaf-600: #0d8173;
+  --color-leaf-700: #0b6a5f;
+
+  --color-rose-ink: #d9475b;
+
+  --color-primary: #3a4fd6;
+
+  --animate-flip-in: flip-in 0.45s ease;
+}
+
+@keyframes flip-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(0.6em) rotate(4deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink-800);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    color: var(--color-ink-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pen-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-marker);
+    color: var(--color-ink-900);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Highlighter stroke — the signature element. Use on key figures only. */
+  .marker {
+    background-image: linear-gradient(
+      100deg,
+      transparent 0.3em,
+      color-mix(in srgb, var(--color-marker) 85%, transparent) 0.3em,
+      var(--color-marker) calc(100% - 0.3em),
+      transparent calc(100% - 0.3em)
+    );
+    background-size: 100% 42%;
+    background-position: 0 88%;
+    background-repeat: no-repeat;
+    padding: 0 0.15em;
+    margin: 0 -0.15em;
+    box-decoration-break: clone;
+  }
+
+}
+
+@utility panel {
+    @apply rounded-[20px] border border-ink-100 bg-white;
+}
+
+@utility tile {
+    @apply rounded-xl border border-ink-100 bg-white;
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+    @apply btn bg-pen-600 text-white hover:bg-pen-700;
+}
+
+@utility btn-ink {
+    @apply btn bg-ink-900 text-white hover:bg-ink-800;
+}
+
+@utility btn-secondary {
+    @apply btn border border-ink-200 bg-white text-ink-700 hover:border-ink-300 hover:bg-ink-50;
+}
+
+@utility btn-ghost {
+    @apply btn text-ink-600 hover:bg-ink-50 hover:text-ink-900;
+}
+
+@utility btn-danger {
+    @apply btn bg-rose-ink text-white hover:bg-[#c23a4d];
+}
+
+@utility btn-icon {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-400 transition-colors hover:bg-ink-50 hover:text-ink-800;
+}
+
+@utility field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-700;
+}
+
+@utility field {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 outline-none transition placeholder:text-ink-300 focus:border-pen-500 focus:ring-4 focus:ring-pen-100 disabled:bg-ink-50;
+}
+
+@utility chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+}
+
+@utility section-title {
+    @apply font-display text-lg font-bold text-ink-900;
+}

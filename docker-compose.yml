@@ -1,0 +1,72 @@
+
+services:
+  # ==========================================
+  # 1. MONGODB DATABASE
+  # ==========================================
+  mongo:
+    image: mongo:7
+    container_name: ai-learning-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - app-net
+
+  # ==========================================
+  # 2. NODE.JS + EXPRESS BACKEND
+  # ==========================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai-learning-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/ai_learning_assistant
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?GEMINI_API_KEY is required}
+      CLIENT_URL: http://localhost:8080
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      GEMINI_FALLBACK_MODEL: ${GEMINI_FALLBACK_MODEL:-}
+      GEMINI_THINKING_LEVEL: ${GEMINI_THINKING_LEVEL:-}
+      ALLOW_ADMIN_SIGNUP: ${ALLOW_ADMIN_SIGNUP:-false}
+      ADMIN_SIGNUP_CODE: ${ADMIN_SIGNUP_CODE:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+    volumes:
+      - uploads-data:/app/uploads
+    depends_on:
+      - mongo
+    networks:
+      - app-net
+
+  # ==========================================
+  # 3. REACT + NGINX FRONTEND
+  # ==========================================
+  frontend:
+    build:
+      context:  ./frontend/ai_learning-assistant
+      dockerfile: Dockerfile
+    container_name: ai-learning-frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - app-net
+
+# ==========================================
+# NETWORKS
+# ==========================================
+networks:
+  app-net:
+    driver: bridge
+
+# ==========================================
+# PERSISTENT VOLUMES
+# ==========================================
+volumes:
+  mongo-data:
+  uploads-data:
