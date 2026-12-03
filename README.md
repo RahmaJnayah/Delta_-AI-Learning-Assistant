@@ -281,14 +281,8 @@ npm test
 | Integration tests | Supertest | Authentication, access control, admin actions, quizzes, AI features (mocked Gemini) |
 | Route guards | React Testing Library | Visitor, student and admin access |
 
-## License
-
-This project is licensed under the ISC License. See the [LICENSE](LICENSE) file for details.
 
 ## Contributors
 
 - [Rahma Jnayah](https://github.com/RahmaJnayah)
 
-## Acknowledgments
-
-Special thanks to the developers and maintainers of the technologies used in this project, including Google Gemini, Three.js, React, Express and MongoDB. Their hard work and dedication make projects like this possible.
